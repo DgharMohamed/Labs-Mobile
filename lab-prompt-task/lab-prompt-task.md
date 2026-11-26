@@ -3,23 +3,22 @@ marp: true
 theme: default
 paginate: true
 size: 16:9
-
 ---
 
 <!-- _class: lead -->
 
 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-  <img src="../assets/OFPPT.jpg" alt="Logo OFPPT" width="64" height="64" style="width:64px; height:64px; object-fit:contain;">
-  <img src="../assets/Solicode.png" alt="Logo SoliCode" width="160" height="42" style="width:160px; height:42px; object-fit:contain; background:#fff; padding:4px; border-radius:4px;">
+  <img src="../assets/OFPPT.jpg" alt="OFPPT Logo" width="64" height="64" style="width:64px; height:64px; object-fit:contain;">
+  <img src="../assets/Solicode.png" alt="SoliCode Logo" width="160" height="42" style="width:160px; height:42px; object-fit:contain; background:#fff; padding:4px; border-radius:4px;">
 </div>
 
-# Écrire un prompt clair
+# Writing Clear Prompts
 
-**Encadrant :** ES-SARRAJ FOUAD
+**Supervisor:** ES-SARRAJ FOUAD
 
-## Objectif du lab
+## Lab Objective
 
-Apprendre à formuler une demande précise, à vérifier la réponse de l’IA et à améliorer le prompt si nécessaire.
+Learn how to formulate clear instructions, verify AI responses, and refine prompts iteratively.
 
 ---
 
@@ -31,65 +30,65 @@ Apprendre à formuler une demande précise, à vérifier la réponse de l’IA e
 
 ---
 
-## Une méthode simple : C-O-C-R
+## A Simple Method: C-G-R-F
 
-Un prompt utile précise :
+A powerful prompt clearly defines:
 
-- **Contexte** : de quoi s’agit-il et à qui s’adresse la réponse ?
-- **Objectif** : quelle tâche l’IA doit-elle réaliser ?
-- **Consignes** : quelles limites ou règles doit-elle suivre ?
-- **Résultat** : sous quelle forme présenter la réponse ?
+- **Context**: What is the background and who is the audience?
+- **Goal**: What specific task should the AI accomplish?
+- **Rules**: What constraints, limits, or instructions must it follow?
+- **Format**: How should the output be structured (table, bullets, code)?
 
-Ajoutez seulement les détails utiles à la tâche.
-
----
-
-## Exemple : améliorer une demande
-
-### Demande vague
-
-> Explique comment sécuriser une API.
-
-Elle ne précise ni le public, ni la technologie, ni le format attendu.
-
-### Demande plus claire
-
-- **Contexte :** Débutant en Node.js et Express.
-- **Objectif :** Donne cinq pratiques pour sécuriser une API REST.
-- **Consignes :** Reste simple et n’invente pas de détails.
-- **Résultat :** Un tableau avec chaque pratique et une courte explication.
+Only include details that are directly useful for the task.
 
 ---
 
-## Tester et améliorer
+## Example: Improving a Prompt
 
-1. Envoyer le prompt.
-2. Vérifier que la réponse traite le sujet et suit le format demandé.
-3. Repérer ce qui manque ou n’est pas clair.
-4. Modifier une consigne, puis tester à nouveau.
+### Vague Prompt
 
-Une réponse de l’IA peut contenir des erreurs : vérifiez les informations importantes.
+> Explain how to secure an API.
 
----
+This prompt lacks audience level, technology stack, and desired output format.
 
-## À vous de jouer
+### Clear Prompt
 
-Améliorez cette demande avec la méthode C-O-C-R :
-
-> Fais-moi un programme pour gérer des tâches.
-
-Précisez le contexte, ce que le programme doit faire, les consignes utiles et le format de la réponse.
-
-### Vérifiez votre prompt
-
-- L’objectif est-il précis ?
-- Les consignes sont-elles nécessaires et compréhensibles ?
-- Le résultat attendu est-il facile à reconnaître ?
+- **Context:** Beginner in Node.js and Express.
+- **Goal:** Give five essential practices to secure a REST API.
+- **Rules:** Keep explanations concise; do not invent fictional libraries.
+- **Format:** A markdown table listing each practice and a short summary.
 
 ---
 
-## À retenir
+## Testing and Refining
 
-**Un bon prompt décrit la tâche, les contraintes utiles et le résultat attendu.**
+1. Send the initial prompt.
+2. Verify that the response addresses the goal and follows the format.
+3. Identify what is missing, incomplete, or ambiguous.
+4. Adjust one constraint or rule, then test again.
 
-Testez la réponse, vérifiez-la et précisez le prompt au besoin.
+Always verify critical technical facts: AI outputs can contain hallucinations.
+
+---
+
+## Hands-on Challenge
+
+Improve this vague request using Context, Goal, Rules, and Format:
+
+> Make me a task management program.
+
+Specify the language, features, constraints, and presentation format.
+
+### Checklist
+
+- Is the goal specific and measurable?
+- Are the constraints necessary and clear?
+- Is the expected output format easy to recognize?
+
+---
+
+## Key Takeaway
+
+**A good prompt clearly defines the task, necessary constraints, and expected format.**
+
+Review the response, verify technical facts, and refine instructions as needed.

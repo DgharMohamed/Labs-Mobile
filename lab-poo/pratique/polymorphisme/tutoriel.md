@@ -1,37 +1,37 @@
-# Tutoriel : polymorphisme
+# Tutorial: Polymorphism
 
-## Objectif
+## Objective
 
-Appeler une même méthode sur plusieurs types d'objets et laisser chaque objet fournir son propre résultat.
+Call the exact same method across different types of objects and let each object supply its own specialized behavior.
 
-## Fichiers et exécution
+## Files and Execution
 
-- Exemple : [`exemple.php`](exemple.php)
-- Depuis `lab-poo\pratique`, exécuter :
+- Example: [`exemple.php`](exemple.php)
+- From `lab-poo\pratique`, run:
 
 ```powershell
 php .\polymorphisme\exemple.php
 ```
 
-Résultat attendu :
+Expected output:
 
 ```text
 Catégorie : Matériel
 Offre : Clavier (199 DH)
 ```
 
-## Lire l'exemple dans l'ordre
+## Step-by-Step Code Walkthrough
 
-1. `ElementCatalogue` déclare la méthode commune `afficher(): string`.
-2. `CategorieItem` et `OffreItem` implémentent l'interface, mais chacune prépare son texte avec ses propres données.
-3. `afficherElements(ElementCatalogue ...$elements)` accepte plusieurs objets, à condition qu'ils respectent le contrat. Les trois points indiquent un paramètre variadique.
-4. La boucle appelle `afficher()` sans vérifier si l'objet est une catégorie ou une offre. PHP exécute la méthode de la classe réelle de chaque objet.
-5. L'appel final passe les deux types d'objets; leurs sorties diffèrent malgré le même appel.
+1. `ElementCatalogue` declares the shared contract method `afficher(): string`.
+2. Both `CategorieItem` and `OffreItem` implement this interface, each formatting output using its own fields.
+3. `afficherElements(ElementCatalogue ...$elements)` accepts a variadic list of any objects implementing `ElementCatalogue`.
+4. The loop calls `afficher()` without needing to check object types via `instanceof`. PHP resolves and invokes the appropriate class method dynamically.
+5. The caller passes both objects; outputs differ according to each object's implementation.
 
-## Lien avec le projet et limites
+## Project Context and Limitations
 
-Les catégories et offres font écho au domaine du projet Laravel. Ici, leurs objets sont des données de démonstration en mémoire, et non les modèles Eloquent ou des résultats de requêtes.
+This decoupling allows adding new catalog items (e.g., Services, Subcategories) without altering the rendering loop.
 
-## Pour aller plus loin
+## Next Steps
 
-Ajoute un troisième type simulé, par exemple une sous-catégorie, qui implémente `ElementCatalogue` sans modifier `afficherElements()`.
+Add a third item class (e.g., `ServiceItem`) implementing `ElementCatalogue` without modifying `afficherElements()`.

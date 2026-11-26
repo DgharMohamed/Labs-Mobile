@@ -1,7 +1,7 @@
 ---
 marp: true
 theme: default
-lang: fr-FR
+lang: en-US
 paginate: true
 size: 16:9
 style: |
@@ -28,7 +28,6 @@ style: |
   section.problem h1 { color: #B45309; border-color: #F59E0B; }
   section.solution h1 { color: #0F766E; border-color: #14B8A6; }
 
-  /* Blocs de code haute lisibilité */
   pre {
     font-family: Consolas, "Cascadia Code", "Fira Code", monospace;
     font-size: 23px;
@@ -45,7 +44,6 @@ style: |
     font-size: 0.92em;
   }
 
-  /* Coloration syntaxique contrastée */
   .hljs { color: #F8FAFC !important; background: transparent !important; }
   .hljs-string { color: #38BDF8 !important; }
   .hljs-keyword { color: #FB7185 !important; font-weight: 700; }
@@ -60,55 +58,55 @@ style: |
 
 <!-- _class: title -->
 
-<img class="logo-ofppt" src="../assets/OFPPT.jpg" alt="Logo OFPPT">
-<img class="logo-solicode" src="../assets/Solicode.png" alt="Logo SoliCode">
+<img class="logo-ofppt" src="../assets/OFPPT.jpg" alt="OFPPT Logo">
+<img class="logo-solicode" src="../assets/Solicode.png" alt="SoliCode Logo">
 
 # lab-debug-php
 
-## Débogage en PHP : trouver et corriger les erreurs
+## PHP Debugging: Finding and Fixing Errors
 
-**Présenté par :** Dghar Mohamed  
-**Encadrant :** ES-SARRAJ Fouad
+**Presented by:** Dghar Mohamed  
+**Supervisor:** ES-SARRAJ Fouad
 
 ---
 
-## Plan de présentation
+## Presentation Outline
 
-1. Introduction & Stack Technique
-2. Définitions
-3. Problème
+1. Introduction & Technical Stack
+2. Definitions
+3. Problem
 4. Solution
 
 ---
 
-## Introduction & Stack Technique
+## Introduction & Technical Stack
 
-- **PHP 8.3+ :** Exécution directe en ligne de commande (CLI).
-- **Outils natifs :** `display_errors`, `var_dump()` et trace d'appels.
-- **Xdebug :** Débogage pas à pas dans l'éditeur.
-- **But :** Savoir directement où et pourquoi un script plante.
+- **PHP 8.3+:** Direct execution via command-line interface (CLI).
+- **Built-in Tools:** `display_errors`, `var_dump()`, and stack traces.
+- **Xdebug:** Interactive step-by-step debugging in the editor.
+- **Goal:** Instantly understand where and why a script fails.
 
 ---
 
 <!-- _class: light -->
 
-## Définitions
+## Definitions
 
-- **Bug :** Erreur qui bloque le script ou produit un mauvais résultat.
-- **display_errors :** Active l'affichage des erreurs à l'écran.
-- **var_dump :** Montre le vrai contenu et le type d'une variable.
-- **Stack Trace :** Liste le chemin des appels menant à l'erreur.
-- **Xdebug :** Met le code en pause pour l'inspecter sans le modifier.
+- **Bug:** An error that crashes a script or produces an incorrect result.
+- **display_errors:** Enables visible error messages on screen.
+- **var_dump:** Displays the exact type and internal value of a variable.
+- **Stack Trace:** Traces the full sequence of function calls up to the error.
+- **Xdebug:** Pauses code execution on breakpoints to inspect memory.
 
 ---
 
 <!-- _class: problem -->
 
-## Problème
+## Problem
 
-- **Recherche lente :** Chercher une erreur à la main prend trop de temps.
-- **Ligne invisible :** Difficile de savoir quelle fonction ou quelle ligne a échoué.
-- **Page blanche :** PHP s'arrête parfois sans afficher le moindre message.
+- **Slow Manual Search:** Scanning hundreds of lines of code manually wastes time.
+- **Invisible Line Numbers:** Hard to tell which function or file triggered the failure.
+- **Blank Screen of Death:** PHP sometimes halts silently without any error message.
 
 ---
 
@@ -116,96 +114,96 @@ style: |
 
 ## Solution
 
-- **1. Rendre visible :** Afficher l'erreur avec `display_errors`.
-- **2. Vérifier les données :** Inspecter l'état réel avec `var_dump()`.
-- **3. Remonter le chemin :** Lire la ligne exacte avec la stack trace.
-- **4. Pas à pas :** Poser un point d'arrêt avec Xdebug.
+- **1. Make Errors Visible:** Turn on error reporting with `display_errors`.
+- **2. Verify Data:** Inspect variable values with `var_dump()`.
+- **3. Trace the Call Stack:** Read the exact file and line from the stack trace.
+- **4. Step-by-Step:** Set breakpoints in the IDE using Xdebug.
 
 ---
 
-## Quick Start · Commandes PowerShell
+## Quick Start · PowerShell Commands
 
-Depuis la racine du dépôt :
+From the repository root:
 
 ```powershell
-# 1. Aller dans le dossier du lab
+# 1. Navigate to the practice directory
 Set-Location .\lab-debug-php\pratique
 
-# 2. Lancer le Hello World
+# 2. Run the Hello World script
 php .\demarrage\hello.php
 ```
 
 ---
 
-## Hello World · Script de démarrage
+## Hello World · Startup Script
 
-Fichier `demarrage/hello.php` :
+File `demarrage/hello.php`:
 
 ```php
 <?php
 declare(strict_types=1);
 
-echo "Hello World - lab-debug-php fonctionnel !" . PHP_EOL;
+echo "Hello World - lab-debug-php functional!" . PHP_EOL;
 ```
 
-Résultat attendu :
+Expected terminal output:
 ```text
-Hello World - lab-debug-php fonctionnel !
+Hello World - lab-debug-php functional!
 ```
 
 ---
 
-## 1. Afficher les erreurs cachées
+## 1. Showing Hidden Errors
 
 ```php
 <?php
 ini_set('display_errors', '1');
 error_reporting(E_ALL);
 
-$user = ['nom' => 'Alice'];
+$user = ['name' => 'Alice'];
 
-// Affiche l'alerte et la ligne exacte (ligne 8)
+// Displays clear warning and exact line (line 8)
 echo $user['email'];
 ```
 
-- Fini la page blanche : PHP indique la ligne et la clé manquante.
+- No more blank screen: PHP clearly identifies missing keys and lines.
 
 ---
 
-## 2. Inspecter les variables
+## 2. Inspecting Variables
 
 ```php
 <?php
-$statut = false;
+$status = false;
 
-// echo $statut;      // echo n'affiche rien du tout !
-var_dump($statut);    // Affiche : bool(false)
+// echo $status;      // echo prints nothing at all!
+var_dump($status);    // Output: bool(false)
 ```
 
-- `var_dump()` révèle la vraie valeur et le vrai type de la donnée.
+- `var_dump()` reveals the actual value and data type without string casting.
 
 ---
 
-## 3. Trouver la ligne exacte (Trace)
+## 3. Finding the Exact Line (Trace)
 
 ```php
 <?php
-function calculer(): void {
-    debug_print_backtrace(); // Affiche la pile d'appels
+function calculate(): void {
+    debug_print_backtrace(); // Prints the entire call stack
 }
 
-function demarrer(): void {
-    calculer();
+function start(): void {
+    calculate();
 }
 
-demarrer();
+start();
 ```
 
-- Affiche directement quel fichier et quelle ligne ont déclenché l'appel.
+- Directly prints the exact file and line that initiated the call.
 
 ---
 
-## 4. Xdebug · Déboguer pas à pas
+## 4. Xdebug · Step-by-Step Debugging
 
 ```ini
 ; php.ini
@@ -213,17 +211,17 @@ xdebug.mode = debug
 xdebug.start_with_request = yes
 ```
 
-- **Point d'arrêt (Breakpoint) :** Met le script en pause sur une ligne.
-- **Inspection en direct :** Voir la valeur de chaque variable dans l'IDE.
-- **Code propre :** Plus besoin d'écrire puis d'effacer des `var_dump()`.
+- **Breakpoint:** Pauses execution at the chosen line in VS Code.
+- **Live Memory Inspection:** Watch all local and global variables.
+- **Clean Code:** No need to write and clean up temporary `var_dump()` calls.
 
 ---
 
 <!-- _class: solution -->
 
-## Démonstration · Commandes à tester
+## Demonstration · Commands to Test
 
-Depuis `lab-debug-php\pratique` :
+From `lab-debug-php\pratique`:
 
 ```powershell
 php .\01-configuration-erreurs\exemple.php
@@ -232,4 +230,4 @@ php .\03-stack-trace\exemple.php
 php -dxdebug.mode=debug .\04-xdebug\exemple.php
 ```
 
-- 4 exemples courts et ciblés pour maîtriser le débogage PHP.
+- 4 focused, self-contained examples to master PHP debugging.

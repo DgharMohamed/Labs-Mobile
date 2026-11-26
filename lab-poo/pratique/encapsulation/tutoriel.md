@@ -1,36 +1,36 @@
-# Tutoriel : encapsulation
+# Tutorial: Encapsulation
 
-## Objectif
+## Objective
 
-Protéger l'état d'une catégorie et n'autoriser les modifications qu'à travers des méthodes qui vérifient les valeurs.
+Protect internal category state and only allow modifications through methods that validate incoming values.
 
-## Fichiers et exécution
+## Files and Execution
 
-- Exemple : [`exemple.php`](exemple.php)
-- Depuis `lab-poo\pratique`, exécuter :
+- Example: [`exemple.php`](exemple.php)
+- From `lab-poo\pratique`, run:
 
 ```powershell
 php .\encapsulation\exemple.php
 ```
 
-Résultat attendu :
+Expected output:
 
 ```text
 Informatique : Équipements disponibles
 ```
 
-## Lire l'exemple dans l'ordre
+## Step-by-Step Code Walkthrough
 
-1. `$nom` et `$description` sont `private` : le code extérieur ne peut pas les modifier directement.
-2. Le constructeur initialise l'objet en passant par `renommer()` et `modifierDescription()`, plutôt qu'en assignant des valeurs sans contrôle.
-3. `nom()` et `description()` donnent un accès en lecture. Elles ne rendent pas les propriétés modifiables.
-4. Les méthodes de modification vérifient que le texte n'est pas vide après `trim()`. Une valeur invalide provoque une `InvalidArgumentException`; une valeur correcte est enregistrée.
-5. Le script crée une catégorie, la renomme via la méthode, puis lit et affiche les valeurs.
+1. `$nom` and `$description` are marked `private`: outside code cannot modify them directly.
+2. The constructor initializes the object through `renommer()` and `modifierDescription()`, enforcing validation immediately.
+3. `nom()` and `description()` provide controlled getter access.
+4. Mutation methods ensure strings are not empty after `trim()`. Invalid inputs throw an `InvalidArgumentException`.
+5. The script creates an instance, renames it via the setter method, and outputs the updated fields.
 
-## Lien avec le projet et limites
+## Project Context and Limitations
 
-Les champs correspondent aux données de catégorie du projet, mais la classe ne remplace pas `App\Models\Category` et ne persiste aucune modification. La validation métier réelle doit être adaptée aux règles et aux points d'entrée de l'application.
+While the properties echo the project's category domain, this class does not replace `App\Models\Category` and does not write to the database.
 
-## Pour aller plus loin
+## Next Steps
 
-Entoure une tentative de renommage vide par `try ... catch` dans le script et affiche un message explicite sans interrompre le reste de l'exécution.
+Wrap an invalid empty rename attempt in a `try ... catch` block to display a user-friendly error without terminating execution.

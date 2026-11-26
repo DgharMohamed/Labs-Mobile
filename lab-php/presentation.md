@@ -1,6 +1,7 @@
 ---
 marp: true
 theme: default
+lang: en-US
 paginate: true
 size: 16:9
 style: |
@@ -29,77 +30,76 @@ style: |
   section.solution h1 { color: #0F766E; border-color: #14B8A6; }
   pre { font-size: 18px; line-height: 1.25; background: #0F172A; color: #F8FAFC; border-radius: 12px; padding: 18px; }
   code { font-size: 0.82em; }
-  section.solution pre { font-size: 17px; }
 ---
 
 <!-- _class: title -->
 
-<img class="logo-ofppt" src="../assets/OFPPT.jpg" alt="Logo OFPPT">
-<img class="logo-solicode" src="../assets/Solicode.png" alt="Logo SoliCode">
+<img class="logo-ofppt" src="../assets/OFPPT.jpg" alt="OFPPT Logo">
+<img class="logo-solicode" src="../assets/Solicode.png" alt="SoliCode Logo">
 
 # lab-php
 
-## Gestion des erreurs, namespaces et traits
+## Error Handling, Namespaces, and Traits
 
-**Présenté par :** Dghar Mohamed  
-**Encadrant :** ES-SARRAJ Fouad
+**Presented by:** Dghar Mohamed  
+**Supervisor:** ES-SARRAJ Fouad
 
 ---
 
 <!-- _class: light -->
 
-## Plan de Présentation
+## Presentation Outline
 
-1. Introduction & Stack Technique
-2. Définitions
-3. Problème
+1. Introduction & Technical Stack
+2. Definitions
+3. Problem
 4. Solution
 
 ---
 
-## Introduction & Stack Technique
+## Introduction & Technical Stack
 
-- Présenter l'objectif du lab et son lien avec le projet technique.
-- Lister les technologies, outils et versions réellement utilisés.
-- Expliquer brièvement le rôle de chaque composant.
+- Present the lab objective and its connection to the technical project.
+- List technologies, tools, and real versions used (`PHP ^8.3`).
+- Briefly explain the architectural role of each component.
 
 ---
 
 <!-- _class: light -->
 
-## Définitions
+## Definitions
 
-- **Erreurs et exceptions :** détection et traitement des situations anormales en PHP.
-- **Namespace :** organisation des classes et prévention des conflits de noms.
-- **Trait :** réutilisation de méthodes dans plusieurs classes.
+- **Errors and Exceptions:** Detecting and handling abnormal runtime situations in PHP.
+- **Namespace:** Organizing classes into directories and preventing naming collisions.
+- **Trait:** Reusing methods across multiple independent classes without inheritance.
 
 ---
 
 <!-- _class: problem -->
 
-## Problème
+## Problem
 
-- À compléter à partir de la réponse de l'étudiant : quel problème concret motive ce lab ?
-- Préciser le contexte et les conséquences constatées.
-- Ne pas présenter d'exemple comme un problème vécu sans confirmation.
-
----
-
-<!-- _class: solution -->
-
-## Solution et mise en pratique
-
-- Présenter la démarche proposée par l'étudiant, après l'avoir recueillie.
-- Prévoir un Quick Start et un premier exemple PHP exécutable.
-- Montrer un exercice sur les erreurs et exceptions, un sur les namespaces et un sur les traits, liés au projet.
-- Terminer par l'intégration et la vérification des exemples.
+- To be completed by the student: What concrete problem motivates this lab?
+- Clarify the context and observed negative impacts.
+- Standalone demonstrations are not presented as live project bugs without confirmation.
 
 ---
 
 <!-- _class: solution -->
 
-## Démonstrations et livrables
+## Solution & Implementation
 
-- Exemples PHP à compléter selon l'environnement réel du projet.
-- Résultats des vérifications à présenter après exécution.
-- Dernière diapositive : solution ou livrable, sans conclusion ni remerciements.
+- Present the student's proposed approach.
+- Include a Quick Start and an initial runnable PHP script.
+- Demonstrate an exercise on errors, one on namespaces, and one on traits.
+- Finish with verification of the runnable examples.
+
+---
+
+<!-- _class: solution -->
+
+## Demonstration & Deliverables
+
+- Self-contained PHP examples matching project conventions.
+- Verification commands and results displayed in console.
+- Ending with working deliverables (no conclusion or thank-you slides).

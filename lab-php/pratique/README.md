@@ -1,12 +1,12 @@
-# Exercices pratiques PHP
+# PHP Practical Exercises
 
-Chaque notion possède son propre sous-dossier avec un exemple exécutable (`exemple.php`, ou `demo.php` pour les namespaces) et son tutoriel (`tutoriel.md`). La gestion d'articles sert de fil conducteur. Les exemples sont autonomes : le projet Laravel présent dans l'espace de travail ne contient pas encore de modèle `Article`.
+Each concept has its own subfolder containing a runnable example (`exemple.php`, or `demo.php` for namespaces) and an accompanying tutorial (`tutoriel.md`). Article management serves as the guiding theme. The examples are standalone; the Laravel project in the workspace does not yet define an `Article` model.
 
-Le projet Laravel déclare PHP `^8.3` et associe le namespace `App\\` au dossier `app/` dans Composer. L'exemple sur les namespaces reprend cette convention. Aucun framework ni base de données n'est requis pour exécuter les exercices.
+The Laravel project declares PHP `^8.3` and maps the namespace `App\\` to the `app/` folder in Composer. The namespace example follows this convention. No framework or database is required to run these exercises.
 
-## Exécution
+## Running the Exercises
 
-Depuis ce dossier, avec PHP 8.3 ou une version compatible avec le projet :
+From this directory, using PHP 8.3 or higher:
 
 ```powershell
 php .\erreurs-exceptions\exemple.php
@@ -14,10 +14,10 @@ php .\namespaces\demo.php
 php .\traits\exemple.php
 ```
 
-## Parcours
+## Curriculum
 
-- [Erreurs et exceptions](erreurs-exceptions/tutoriel.md) : valider un titre et traiter une `InvalidArgumentException` au point d'entrée.
-- [Namespaces](namespaces/tutoriel.md) : séparer le modèle et le dépôt en reprenant l'autoload `App\\`.
-- [Traits](traits/tutoriel.md) : partager le comportement d'horodatage entre un article et un commentaire.
+- [Errors and Exceptions](erreurs-exceptions/tutoriel.md): Validate titles and handle `InvalidArgumentException` gracefully.
+- [Namespaces](namespaces/tutoriel.md): Separate model and repository using standard `App\\` autoloading.
+- [Traits](traits/tutoriel.md): Share timestamp behavior between an article and a comment.
 
-Les objets et données sont simulés en mémoire. Ce sont des démonstrations pédagogiques, pas des fonctionnalités déjà intégrées à l'application Laravel.
+All objects and data are simulated in memory as self-contained learning demonstrations.

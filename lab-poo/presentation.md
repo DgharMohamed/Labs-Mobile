@@ -1,7 +1,7 @@
 ---
 marp: true
 theme: default
-lang: fr-FR
+lang: en-US
 paginate: true
 size: 16:9
 style: |
@@ -33,73 +33,73 @@ style: |
 
 <!-- _class: title -->
 
-<img class="logo-ofppt" src="../assets/OFPPT.jpg" alt="Logo OFPPT">
-<img class="logo-solicode" src="../assets/Solicode.png" alt="Logo SoliCode">
+<img class="logo-ofppt" src="../assets/OFPPT.jpg" alt="OFPPT Logo">
+<img class="logo-solicode" src="../assets/Solicode.png" alt="SoliCode Logo">
 
 # lab-poo
 
-## Approfondir la POO en php
+## Advanced OOP in PHP
 
-**Présenté par :** Dghar Mohamed  
-**Encadrant :** ES-SARRAJ Fouad
+**Presented by:** Dghar Mohamed  
+**Supervisor:** ES-SARRAJ Fouad
 
 ---
 
-## Plan de présentation
+## Presentation Outline
 
-1. Introduction & Stack Technique
-2. Définitions
-3. Problème
+1. Introduction & Technical Stack
+2. Definitions
+3. Problem
 4. Solution
 
 ---
 
-## Introduction & Stack Technique
+## Introduction & Technical Stack
 
-- **Langage :** PHP 8.3 ou supérieur (`composer.json` déclare `^8.3`).
-- **Projet de référence :** Laravel 13.17 (`^13.17`), avec le modèle `App\Models\Category`.
-- **Exercices :** scripts PHP autonomes, sans dépendance ni base de données.
-- **But :** comprendre six outils de la POO, puis reconnaître où les appliquer dans le projet.
+- **Language:** PHP 8.3 or higher (`composer.json` declares `^8.3`).
+- **Reference Model:** `App\Models\Category` from the Laravel project.
+- **Exercises:** Standalone PHP scripts without framework or database requirements.
+- **Goal:** Master six core OOP tools and recognize where to apply them.
 
 ---
 
 <!-- _class: light -->
 
-## Définitions
+## Definitions
 
-- **Classe abstraite :** base incomplète à spécialiser.
-- **Interface :** contrat de méthodes à respecter.
-- **Héritage :** une classe fille reprend et étend une classe parent.
-- **Polymorphisme :** même appel, résultat adapté à l'objet.
-- **Encapsulation :** accès aux données contrôlé par la classe.
-- **Statique :** élément partagé ou appelé au niveau de la classe.
+- **Abstract Class:** Incomplete base class that must be specialized.
+- **Interface:** Method contract that implementing classes must satisfy.
+- **Inheritance:** A child class reuses and extends a parent class.
+- **Polymorphism:** Identical method call, customized output per object.
+- **Encapsulation:** Data access controlled through internal class methods.
+- **Static Members:** Shared properties or methods accessed at the class level.
 
 ---
 
 <!-- _class: problem -->
 
-## Problème
+## Problem
 
-- Le brief établit un **objectif d'apprentissage** : explorer des notions de POO absentes des tutoriels étudiés.
-- Il ne décrit pas de problème concret rencontré dans le projet.
-- **Problème vécu : à compléter par l'étudiant.**
+- The brief outlines an **educational goal**: explore OOP concepts not yet covered.
+- It does not describe an experienced bug in the live Laravel application.
+- **Problem experienced: To be completed by the student.**
 
 ---
 
 <!-- _class: solution -->
 
-## Solution et démarche
+## Solution & Approach
 
-- **Solution proposée par l'étudiant : à compléter.**
-- Les exemples suivants sont des exercices indépendants inspirés du modèle `Category`.
-- Ils illustrent les notions, mais ne modifient pas l'application Laravel.
-- Commencer par exécuter un script simple, puis comparer les six exemples.
+- **Proposed solution: To be completed by the student.**
+- The following examples are self-contained exercises inspired by the `Category` model.
+- They illustrate concepts without modifying the production Laravel application.
+- Start with a quick Hello World, then compare the six examples.
 
 ---
 
 ## Quick Start · Hello World
 
-Depuis la racine du dépôt, dans PowerShell :
+From the repository root, in PowerShell:
 
 ```powershell
 php -v
@@ -114,106 +114,89 @@ declare(strict_types=1);
 echo "Hello World - lab-poo" . PHP_EOL;
 ```
 
-Résultat : `Hello World - lab-poo`
+Expected output: `Hello World - lab-poo`
 
 ---
 
-## Classe abstraite et interface
+## Abstract Class and Interface
 
 ```php
-abstract class ElementCatalogue
+abstract class CatalogElement
 {
-    abstract public function resume(): string;
+    abstract public function summary(): string;
 }
 
 interface Presentable
 {
-    public function presenter(): string;
+    public function present(): string;
 }
 ```
 
-- Une classe abstraite peut partager une base et exiger une méthode.
-- Une interface déclare un contrat que chaque classe implémentante doit respecter.
-- Les fichiers correspondants produisent un résumé de catégorie.
+- An abstract class shares foundation logic and enforces a method on children.
+- An interface defines a strict public contract.
 
 ---
 
-## Héritage
+## Inheritance
 
 ```php
-class Categorie
+class Category
 {
-    public function __construct(protected readonly string $nom) {}
+    public function __construct(protected readonly string $name) {}
 }
 
-final class CategorieAvecOffres extends Categorie
+final class CategoryWithOptions extends Category
 {
-    public function __construct(string $nom, private readonly int $nombreOffres)
+    public function __construct(string $name, private readonly int $offersCount)
     {
-        parent::__construct($nom);
-    }
-
-    public function resume(): string
-    {
-        return "{$this->nom} : {$this->nombreOffres} offre(s)";
+        parent::__construct($name);
     }
 }
 ```
 
-- La classe fille reprend le nom défini par sa classe parent.
-- Elle ajoute une donnée et un comportement propres à sa spécialisation.
-- L'exemple est une simulation, pas une relation de classes ajoutée au modèle Eloquent.
+- The child class reuses parent attributes and adds specialized logic.
 
 ---
 
-## Polymorphisme et encapsulation
+## Polymorphism and Encapsulation
 
 ```php
-interface ElementCatalogue
+interface CatalogElement
 {
-    public function afficher(): string;
+    public function display(): string;
 }
 ```
 
-- Plusieurs objets implémentent `afficher()` et répondent chacun selon leur type.
-- Une classe peut garder son nom et sa description privés.
-- Des accesseurs et une méthode de modification contrôlent l'accès à ces données.
+- Multiple objects implement `display()` and respond according to their type.
+- Classes keep internal fields private, exposing controlled getters and setters.
 
 ---
 
-## Membres statiques
+## Static Members
 
 ```php
-final class CompteurCategories
+final class CategoryCounter
 {
-    private static int $nombreCreees = 0;
+    private static int $createdCount = 0;
 
-    public function __construct()
-    {
-        self::$nombreCreees++;
-    }
+    public function __construct() { self::$createdCount++; }
 
-    public static function nombreCreees(): int
-    {
-        return self::$nombreCreees;
-    }
+    public static function count(): int { return self::$createdCount; }
 }
 
-new CompteurCategories();
-echo CompteurCategories::nombreCreees();
+new CategoryCounter();
+echo CategoryCounter::count();
 ```
 
-- La propriété est partagée par les instances de la classe.
-- La méthode se lit sans créer d'objet : `CompteurCategories::nombreCreees()`.
-- Un compteur pédagogique en mémoire n'est ni un identifiant ni un compteur persistant en base.
+- Property is shared across instances; method can be called without an instance.
 
 ---
 
 <!-- _class: solution -->
 
-## Démonstration · commandes et vérification
+## Demonstration · Commands and Verification
 
-Depuis `lab-poo\pratique`, exécuter :
+From `lab-poo\pratique`, run:
 
 ```powershell
 php .\classe-abstraite\exemple.php
@@ -224,6 +207,4 @@ php .\encapsulation\exemple.php
 php .\statique\exemple.php
 ```
 
-- Vérifier les sorties affichées par chaque script.
-- Comparer les signatures imposées, reprises ou partagées.
-- Les scripts ne créent ni table ni donnée dans le projet Laravel.
+- Verify the output displayed by each script in the console.

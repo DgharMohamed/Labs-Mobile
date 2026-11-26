@@ -2,15 +2,14 @@
 trigger: always_on
 ---
 
-# Règle sur les fichiers README de lab
+# Lab README File Rule
 
-- **Ne jamais créer un README de zéro :** L'IA ne doit jamais inventer ni générer le fichier `README.md` d'un lab à partir de rien. L'utilisateur fournit toujours son contenu brut (notes, problème réel, objectifs, contexte).
-- **Rôle de l'IA :** Lire les notes brutes fournies par l'utilisateur et les restructurer fidèlement, sans altérer ses intentions ni inventer de faits.
-- **Structure obligatoire en 3 parties :**
-  1. `## 1. Besoin du projet technique` : problème concret à résoudre, pourquoi ce lab est nécessaire, et ce qu'il apporte au projet technique.
-  2. `## 2. Notions et techniques à apprendre` : concepts clés expliqués simplement avec de courts exemples concrets entre parenthèses.
-  3. `## 3. Réalisation attendue` : rédiger le prompt précis destiné à l'IA pour générer les exemples pratiques du lab (forme, contenu attendu, fil conducteur et contraintes), au lieu de lister les fichiers déjà créés.
-- **Style de rédaction exigé :**
-  - **Compact :** listes à puces directes et concises, sans longs blocs de texte verbeux.
-  - **Facile à comprendre :** langage vulgarisé, simple et accessible dès la première lecture, sans jargon théorique excessif.
-
+- **Never create a README from scratch:** The AI must never invent or generate a lab's `README.md` file from nothing. The user always provides their raw content (notes, real problem, objectives, context).
+- **Role of the AI:** Read the raw notes provided by the user and restructure them faithfully, without altering their intent or inventing facts.
+- **Mandatory 3-Part Structure:**
+  1. `## 1. Technical Project Need`: Concrete problem to solve, why this lab is necessary, and what it brings to the technical project.
+  2. `## 2. Concepts and Techniques to Learn`: Key concepts explained simply with short, concrete examples in parentheses.
+  3. `## 3. Expected Implementation`: Write the exact prompt intended for the AI to generate the hands-on lab examples (format, expected content, common thread, and constraints), instead of listing files already created.
+- **Required Writing Style:**
+  - **Compact:** Direct and concise bullet points, no long blocks of wordy text.
+  - **Easy to understand:** Simple, accessible language that is easy to understand on first reading, without heavy theoretical jargon.

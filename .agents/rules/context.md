@@ -2,5 +2,4 @@
 trigger: always_on
 ---
 
-À la fin de chaque réponse finale, indiquer les skills réellement utilisées pour traiter la demande. Ne pas mentionner les skills simplement disponibles mais non utilisées.
-
+At the end of each final response, list the skills that were actually used to handle the request. Do not list skills that were simply available but not used.

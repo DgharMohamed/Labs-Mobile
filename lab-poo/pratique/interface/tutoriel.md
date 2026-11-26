@@ -1,36 +1,36 @@
-# Tutoriel : interface
+# Tutorial: Interface
 
-## Objectif
+## Objective
 
-Définir une méthode de présentation que toute classe qui adopte le contrat doit fournir.
+Define a presentation contract that any implementing class must satisfy.
 
-## Fichiers et exécution
+## Files and Execution
 
-- Exemple : [`exemple.php`](exemple.php)
-- Depuis `lab-poo\pratique`, exécuter :
+- Example: [`exemple.php`](exemple.php)
+- From `lab-poo\pratique`, run:
 
 ```powershell
 php .\interface\exemple.php
 ```
 
-Résultat attendu :
+Expected output:
 
 ```text
 Matériel : Équipements disponibles
 ```
 
-## Lire l'exemple dans l'ordre
+## Step-by-Step Code Walkthrough
 
-1. `interface Presentable` déclare le contrat `presenter(): string`. Elle indique le nom de la méthode et son type de retour, sans écrire son fonctionnement.
-2. `CategoriePresentable implements Presentable` annonce que la classe respecte ce contrat.
-3. Le constructeur reçoit le nom et la description, puis les garde dans des propriétés privées et en lecture seule.
-4. `presenter()` assemble ces deux valeurs et renvoie une chaîne de caractères. PHP exige cette méthode parce que la classe implémente l'interface.
-5. Le script crée une catégorie et appelle la méthode par l'objet.
+1. `interface Presentable` defines the contract `presenter(): string`. It declares method names and return types without providing an implementation.
+2. `CategoriePresentable implements Presentable` confirms that the class will implement the required method.
+3. The constructor receives name and description, storing them in private readonly properties.
+4. `presenter()` concatenates both values into a formatted string. PHP enforces this method definition at compile time.
+5. The script creates an instance and invokes the method.
 
-## Lien avec le projet et limites
+## Project Context and Limitations
 
-L'exemple reprend les données de catégorie du projet, mais la classe est autonome et n'est pas le modèle Laravel. Une interface est utile quand plusieurs classes doivent offrir la même opération, même si leurs détails internes diffèrent.
+An interface is useful when different classes need to provide uniform behavior, even if their underlying data models differ completely.
 
-## Pour aller plus loin
+## Next Steps
 
-Crée une classe de présentation pour une offre simulée et fais-lui implémenter `Presentable`.
+Create an `OfferPresentation` class and have it implement the `Presentable` interface.

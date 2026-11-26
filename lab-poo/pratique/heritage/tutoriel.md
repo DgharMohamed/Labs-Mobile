@@ -1,36 +1,36 @@
-# Tutoriel : héritage
+# Tutorial: Inheritance
 
-## Objectif
+## Objective
 
-Réutiliser les données et le comportement d'une classe de catégorie dans une classe plus spécialisée.
+Reuse data and behavior from a base category class within a specialized child class.
 
-## Fichiers et exécution
+## Files and Execution
 
-- Exemple : [`exemple.php`](exemple.php)
-- Depuis `lab-poo\pratique`, exécuter :
+- Example: [`exemple.php`](exemple.php)
+- From `lab-poo\pratique`, run:
 
 ```powershell
 php .\heritage\exemple.php
 ```
 
-Résultat attendu :
+Expected output:
 
 ```text
 Matériel : 3 offre(s)
 ```
 
-## Lire l'exemple dans l'ordre
+## Step-by-Step Code Walkthrough
 
-1. `Categorie` stocke son nom dans une propriété `protected readonly`, afin que la classe elle-même et ses classes filles puissent le lire.
-2. La méthode `nom()` expose le nom sans révéler la propriété à l'extérieur.
-3. `CategorieAvecOffres extends Categorie` hérite de la propriété et de cette méthode, puis ajoute un nombre d'offres.
-4. Son constructeur appelle `parent::__construct($nom)` pour initialiser la partie héritée de l'objet.
-5. `resume()` combine le nom hérité et le nombre d'offres. Le script affiche le résumé de l'objet spécialisé.
+1. `Categorie` stores its name in a `protected readonly` property, readable by both the class and its subclasses.
+2. `nom()` exposes the value without making the underlying property publicly mutable.
+3. `CategorieAvecOffres extends Categorie` inherits this property and method, adding an offers count attribute.
+4. Its constructor invokes `parent::__construct($nom)` to initialize inherited parent properties.
+5. `resume()` combines the inherited category name with the offer count.
 
-## Lien avec le projet et limites
+## Project Context and Limitations
 
-Le projet Laravel associe une catégorie à plusieurs offres, ce qui inspire le sujet. Ici, le nombre est une valeur simulée et la relation entre les classes PHP ne reproduit pas la relation Eloquent en base. L'héritage doit représenter une spécialisation de type, pas simplement relier deux objets qui travaillent ensemble.
+In Laravel, categories link to multiple offers via Eloquent relationships. Here, the values are in-memory demonstrations to illustrate class inheritance.
 
-## Pour aller plus loin
+## Next Steps
 
-Ajoute une méthode qui indique si la catégorie contient des offres, puis teste-la avec zéro et plusieurs offres.
+Add a helper method to check whether the category has active offers, and test it with zero and positive counts.

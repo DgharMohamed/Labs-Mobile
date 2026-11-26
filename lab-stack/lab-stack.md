@@ -1,81 +1,79 @@
 ---
 marp: true
 theme: lab-stack
-lang: fr-FR
+lang: en-US
 paginate: true
-header: Lab Stack · Projet technique
+header: Lab Stack · Technical Project
 footer: OFPPT · SoliCode
 size: 16:9
 ---
 
 <div class="brand-row">
-<img class="brand-ofppt" src="../assets/OFPPT.jpg" alt="Logo OFPPT">
-<img class="brand-solicode" src="../assets/Solicode.png" alt="Logo SoliCode">
+<img class="brand-ofppt" src="../assets/OFPPT.jpg" alt="OFPPT Logo">
+<img class="brand-solicode" src="../assets/Solicode.png" alt="SoliCode Logo">
 </div>
 
-# Découvrir les Labs
-## et la stack technique
+# Discovering Labs
+## and the Technical Stack
 
-### Projet technique : gestion des domaines professionnels
+### Technical Project: Career Domain Management
 
-**Étudiant :** Mohamed Dghar<br>
-**Encadrant :** ES-SARRAJ FOUAD
-
----
-
-## Projet technique
-
-Une application web pour **centraliser les domaines professionnels** liés aux offres d'emploi.
-
-| Fonctionnalité | État actuel |
-|---|---|
-| Consulter la liste des domaines | Disponible |
-| Ajouter un domaine (nom et description) | Disponible |
-| Modifier ou supprimer un domaine | À développer |
-| Gérer les offres d'emploi | À développer |
-
-L'interface communique avec une API PHP ; les domaines sont conservés dans un fichier JSON.
+**Student:** Mohamed Dghar<br>
+**Supervisor:** ES-SARRAJ FOUAD
 
 ---
 
-## Stack technique
+## Technical Project
 
-| Technologie | Utilisation dans le projet |
+A web application to **centralize career domains** associated with job offers.
+
+| Feature | Current Status |
 |---|---|
-| HTML5 | Structure de l'interface |
-| Tailwind CSS | Mise en forme de la page |
-| JavaScript (`fetch`) | Appels asynchrones à l'API |
-| PHP orienté objet | API et logique métier |
-| JSON | Stockage des domaines |
+| View list of career domains | Available |
+| Add a domain (name and description) | Available |
+| Edit or delete a domain | To be developed |
+| Manage job offers | To be developed |
 
-**Parcours des données :** interface web → API PHP (`GET` / `POST`) → fichier JSON.
+The frontend communicates with a PHP API; domains are stored in a local JSON file.
+
+---
+
+## Technical Stack
+
+| Technology | Role in Project |
+|---|---|
+| HTML5 | UI layout and structure |
+| Tailwind CSS | Page styling |
+| JavaScript (`fetch`) | Asynchronous API communication |
+| Object-Oriented PHP | API endpoints and business logic |
+| JSON | Local domain storage |
+
+**Data Flow:** Web UI → PHP API (`GET` / `POST`) → JSON storage.
 
 ---
 
 <!-- _class: compact -->
 
-## Comprendre les Labs
+## Understanding Labs
 
-**C'est quoi ?** Un exercice court pour découvrir un outil et l'essayer sur un cas concret.
+**What is a Lab?** A short, focused exercise to discover a tool and test it on a practical case.
 
-**Pourquoi ?**
+**Why Labs?**
 
-- Apprendre en pratiquant et tester une solution à petite échelle.
-- Identifier les avantages et les limites d'un outil.
-- Réutiliser les acquis dans le projet technique.
+- Learn by doing and validate solutions on a small scale.
+- Understand the pros and cons of each tool.
+- Transfer verified techniques directly into the technical project.
 
-**Lien avec le projet :** chaque Lab développe une compétence utile pour concevoir, coder, tester ou livrer.
+**Project Link:** Each lab builds skills needed to design, code, test, or deliver the main application.
 
 ---
 
 <!-- _class: compact -->
 
-## Liste des Labs à réaliser
+## Overview of Project Labs
 
-| Catégorie | Labs |
+| Category | Labs |
 |---|---|
-| Outils et développement | Markdown · Git et GitHub · GitHub Pages · Issues et Actions · Antigravity · Marp · OpenCode · Pandoc · OmniRoute · MCP · Laravel |
-| Conception et organisation | Design Thinking · UX Design · Figma · 2TUP · Scrum |
-| Pratique du projet | Prompt · Starter Lab · Erreur-JS · Découverte des Labs et de la stack |
-
-*Liste de départ : consulter le document de suivi pour l'ordre et l'avancement.*
+| Tooling & Development | Markdown · Git & GitHub · GitHub Pages · Issues & Actions · Antigravity · Marp · OpenCode · Pandoc · OmniRoute · MCP · Laravel |
+| Design & Methodology | Design Thinking · UX Design · Figma · 2TUP · Scrum |
+| Hands-on Practice | Prompt Engineering · Starter Lab · JS Debugging · Lab Discovery & Stack |

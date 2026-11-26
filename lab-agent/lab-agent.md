@@ -1,18 +1,19 @@
 ---
 marp: true
 theme: default
+lang: en-US
 paginate: true
 size: 16:9
 ---
 
 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-  <img src="../assets/OFPPT.jpg" alt="Logo OFPPT" width="64" height="64" style="width:64px; height:64px; object-fit:contain;">
-  <img src="../assets/Solicode.png" alt="Logo SoliCode" width="160" height="42" style="width:160px; height:42px; object-fit:contain; background:#fff; padding:4px; border-radius:4px;">
+  <img src="../assets/OFPPT.jpg" alt="OFPPT Logo" width="64" height="64" style="width:64px; height:64px; object-fit:contain;">
+  <img src="../assets/Solicode.png" alt="SoliCode Logo" width="160" height="42" style="width:160px; height:42px; object-fit:contain; background:#fff; padding:4px; border-radius:4px;">
 </div>
 
 # lab-agent
 
-**Encadrant :** ES-SARRAJ FOUAD
+**Supervisor:** ES-SARRAJ FOUAD
 
 ---
 
@@ -30,15 +31,15 @@ size: 16:9
 
 ## Introduction
 
-Un **Skill** est un ensemble réutilisable d’instructions, d’exemples et, si besoin, de ressources pour aider un agent IA à réaliser une tâche.
+A **Skill** is a reusable set of instructions, examples, and resources that guides an AI agent to accomplish a specific task accurately.
 
-Dans ce lab, vous allez créer un Skill adapté à une tâche que vous réalisez, puis vérifier son fonctionnement dans **Antigravity** et **GitHub Copilot dans VS Code**.
+In this lab, you will build a custom Skill for a real-world task, then test and verify it in **Antigravity** and **GitHub Copilot for VS Code**.
 
-### Objectifs
+### Objectives
 
-- Décrire une tâche et son résultat attendu.
-- Créer un `SKILL.md` clair et réutilisable.
-- Tester et améliorer le Skill dans les deux outils.
+- Define a specific task and its expected output.
+- Create a clean, reusable `SKILL.md` file.
+- Test, compare, and refine the Skill across both AI agent tools.
 
 ---
 
@@ -46,10 +47,10 @@ Dans ce lab, vous allez créer un Skill adapté à une tâche que vous réalisez
 
 ## Problems Encountered
 
-- Une tâche décrite de façon vague produit des résultats irréguliers.
-- Des instructions trop longues ou trop générales rendent le Skill difficile à suivre.
-- Un Skill présent dans un emplacement non reconnu peut ne pas être découvert.
-- Un Skill détecté peut quand même produire un résultat incomplet ou incorrect.
+- Vaguely defined tasks produce inconsistent or incomplete AI outputs.
+- Overly verbose instructions make the Skill difficult for the agent to follow.
+- Skills placed in non-standard directories are not discovered by the agent.
+- A discovered Skill may still hallucinate or omit essential constraints.
 
 ---
 
@@ -57,128 +58,126 @@ Dans ce lab, vous allez créer un Skill adapté à une tâche que vous réalisez
 
 ## Solutions Implemented
 
-- Définir une tâche précise, ses étapes et le livrable attendu.
-- Écrire un Skill court, spécialisé et facile à tester.
-- Utiliser un emplacement de projet documenté par les deux outils.
-- Tester avec la même demande, vérifier le résultat, puis améliorer les instructions.
+- Define a precise task, sequential steps, and unambiguous deliverables.
+- Keep the `SKILL.md` concise, specialized, and easily testable.
+- Store Skills in `.agents/skills/`, the standard directory recognized by modern agents.
+- Test with identical prompts, review results, and refine prompt instructions iteratively.
 
 ---
 
-## 1. Choisir une tâche
+## 1. Choose a Task
 
-Choisissez une tâche que vous avez réalisée et que vous pourriez refaire, par exemple :
+Pick a concrete task you perform regularly, for example:
 
-- rédiger une fiche de révision à partir de notes ;
-- résumer un document selon un format précis ;
-- vérifier une liste de fichiers selon des critères.
+- Drafting study summary sheets from lecture notes.
+- Summarizing technical documents into a specific markdown format.
+- Checking a list of files against compliance criteria.
 
-Notez :
+Define:
 
-1. Le contexte nécessaire.
-2. Les étapes à suivre.
-3. Les règles à respecter.
-4. Le résultat attendu et comment le vérifier.
+1. Required context and inputs.
+2. Step-by-step instructions.
+3. Strict constraints and rules.
+4. Expected format and verification criteria.
 
 ---
 
-## 2. Créer le Skill
+## 2. Create the Skill
 
-Dans le projet, créez un dossier dédié avec un fichier `SKILL.md` :
+In your repository, create a dedicated folder with a `SKILL.md` file:
 
 ```text
 .agents/
 └── skills/
-    └── nom-du-skill/
+    └── skill-name/
         └── SKILL.md
 ```
 
-Le dossier porte un nom court en minuscules. Le fichier commence par un frontmatter YAML avec le nom et une description qui indique quand utiliser le Skill.
+Use a short, lowercase folder name. Start the file with YAML frontmatter containing the skill name and description.
 
 ---
 
-## 3. Écrire des instructions utiles
+## 3. Write Useful Instructions
 
-Exemple de structure à adapter à votre tâche :
+Example structure to adapt to your task:
 
 ```markdown
 ---
-name: fiche-revision
-description: Crée une fiche de révision concise à partir de notes de cours. À utiliser pour organiser et résumer des notes.
+name: study-guide
+description: Creates concise revision sheets from study notes. Use to organize and summarize notes.
 ---
 
-# Fiche de révision
+# Study Guide Creator
 
-## Étapes
-1. Repérer les idées et termes importants dans les notes fournies.
-2. Les organiser par thème sans ajouter d'informations absentes des notes.
-3. Ajouter quelques questions de révision basées sur leur contenu.
+## Steps
+1. Identify key ideas and vocabulary in the provided notes.
+2. Group points by topic without adding unmentioned information.
+3. Add a few quick self-test questions at the end.
 
-## Résultat attendu
-- Une fiche en français avec des titres et des listes courtes.
-- Une section finale de questions de révision.
-- Signaler les informations manquantes au lieu de les inventer.
+## Expected Output
+- Markdown document with clear headings and bullet lists.
+- Final review questions section.
+- Explicitly flag missing data instead of guessing.
 ```
 
-Adaptez le contenu à votre tâche. Un Skill doit décrire une compétence ou un processus précis, pas tenter de couvrir toutes les demandes.
+---
+
+## 4. Test in Antigravity
+
+1. Open the project containing `.agents/skills/skill-name/SKILL.md`.
+2. Start a chat session and trigger the skill by name.
+3. Provide a realistic sample input.
+4. Verify that the agent follows all instructions and produces the expected output.
+
+If the Skill is not detected, check the path, folder name, and frontmatter syntax.
 
 ---
 
-## 4. Tester dans Antigravity
+## 5. Test in GitHub Copilot for VS Code
 
-1. Ouvrez le projet contenant `.agents/skills/nom-du-skill/SKILL.md`.
-2. Démarrez une conversation et demandez le Skill par son nom ou sa commande si elle est proposée.
-3. Donnez-lui un petit exemple représentatif de la tâche.
-4. Vérifiez que le Skill est pris en compte et que le résultat respecte ses instructions.
+1. Open the same project in VS Code.
+2. Verify that the Skill is recognized under available customizations.
+3. Run the exact same task with the exact same input.
+4. Compare Copilot's response to Antigravity's response.
 
-Si le Skill n’est pas détecté, vérifiez son chemin, son nom, son frontmatter et les consignes de découverte de votre version d’Antigravity.
-
----
-
-## 5. Tester dans GitHub Copilot pour VS Code
-
-1. Ouvrez le même projet dans VS Code et sélectionnez l’agent Copilot approprié.
-2. Vérifiez que le Skill apparaît dans les personnalisations disponibles. Si nécessaire, ouvrez **Chat: Open Customizations** ou utilisez `/skills` avec l’agent local.
-3. Demandez la même tâche avec le même exemple.
-4. Vérifiez que les instructions sont suivies et que le résultat attendu est produit.
-
-VS Code documente `.agents/skills/` comme emplacement de Skills de projet. La découverte et l’invocation peuvent dépendre de l’agent ou du mode utilisé.
+VS Code documents `.agents/skills/` as a project-level Skill location.
 
 ---
 
-## 6. Évaluer et améliorer
+## 6. Evaluate and Improve
 
-Pour chaque outil, vérifiez :
+For each tool, check:
 
-- Le Skill a-t-il été découvert ou invoqué ?
-- Les étapes et les règles ont-elles été respectées ?
-- Le format de sortie est-il correct ?
-- Des informations ont-elles été inventées ou oubliées ?
+- Was the Skill automatically discovered or invoked?
+- Were all steps and constraints respected?
+- Is the output format correct?
+- Did the model invent facts or skip instructions?
 
-Corrigez les instructions qui posent problème, puis refaites le test dans **les deux outils**.
-
----
-
-## Exercice
-
-Créez un Skill pour une tâche que vous avez déjà réalisée.
-
-### Livrables
-
-1. Un dossier de Skill contenant `SKILL.md`.
-2. Un exemple d’entrée et le résultat attendu.
-3. Un test documenté dans Antigravity.
-4. Le même test documenté dans GitHub Copilot pour VS Code.
-5. Une amélioration apportée après comparaison des résultats.
+Fix any ambiguous rules in `SKILL.md`, then retest in **both tools**.
 
 ---
 
-## À retenir
+## Hands-on Exercise
 
-Un Skill efficace est **spécialisé, clair, réutilisable et vérifiable**.
+Create a custom Skill for a real-world task you perform.
 
-Créez un Skill adapté à chaque tâche réalisée, testez-le dans Antigravity et dans GitHub Copilot pour VS Code, puis améliorez-le selon les résultats.
+### Deliverables
+
+1. A skill folder containing `SKILL.md`.
+2. Sample input and expected deliverable.
+3. Documented test in Antigravity.
+4. Documented test in GitHub Copilot for VS Code.
+5. One improvement made after comparing results.
+
+---
+
+## Key Takeaway
+
+An effective Skill is **specialized, clear, reusable, and verifiable**.
+
+Build targeted Skills, test them across both Antigravity and Copilot, and refine them iteratively.
 
 ### Documentation
 
 - [Antigravity Skills](https://antigravity.google/docs/skills)
-- [Agent Skills dans VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)
+- [Agent Skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)

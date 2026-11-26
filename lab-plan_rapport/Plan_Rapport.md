@@ -1,50 +1,50 @@
 ---
 layout: default
-title: Plan du rapport
+title: Report Outline
 ---
 
-### Rapport Planning
+### Project Report Outline
 
-#### Table des matières
+#### Table of Contents
 
-**Remerciement**
+**Acknowledgements**
 
 **Introduction**
 
-**Contexte du projet**
+**Project Context**
 
-- Objectif de formation (Solicode)
-- Le titre de project realiser 
-- Cahier des charges
+- Training objective (SoliCode)
+- Project title
+- Functional specifications
 
-**Méthodologie de travail**
+**Working Methodology**
 
-- Méthodologie Scrum
-- Processus 2TUP
+- Scrum methodology
+- 2TUP process
 - Design Thinking
 
-**Planification**
+**Planning**
 
-**Branche fonctionnelle**
+**Functional Track**
 
-- Carte d'empathie
-- Définition du problème
-- Idéation
-- Diagramme de cas d'utilisation
+- Empathy map
+- Problem statement
+- Ideation
+- Use case diagram
 
-**Branche technique**
+**Technical Track**
 
-- Stack technologique
-- Architecture logicielle
-- Prototype (fonctionnalités, classes)
+- Technology stack
+- Software architecture
+- Prototype (features, classes)
 
-**Conception**
+**Design**
 
-- Diagramme de classes
-- Maquettes
+- Class diagram
+- Wireframes & Mockups
 
-**Réalisation**
+**Implementation**
 
-- Interfaces
+- User interfaces & APIs
 
 **Conclusion**

@@ -13,6 +13,7 @@ Welcome to the `Labs-Mobile` repository! This repository collects learning labs,
 | Git and GitHub | Learn version control, commits, branches, remotes, issues, and pull-request collaboration. | [Git lab](lab-git/git.md) |
 | MVC Architecture | Understand Model–View–Controller and follow a request through a Laravel application. | [MVC presentation](lab-laravel/MVC/presentation-mvc.md) |
 | PHP Object-Oriented Programming | Practice abstract classes, interfaces, inheritance, polymorphism, encapsulation, and static members. | [Lab instructions](lab-poo/README.md) · [Presentation](lab-poo/presentation.md) |
+| SOLID Principles | Discover and apply the five SOLID principles (SRP, OCP, LSP, ISP, DIP) in PHP with practical examples. | [Lab instructions](lab-code-solid/README.md) · [Presentation](lab-code-solid/presentation.md) |
 | PHP Debugging | Master PHP debugging techniques to inspect variables, analyze stack traces, and accurately pinpoint errors. | [Lab instructions](lab-debug-php/README.md) · [Presentation](lab-debug-php/presentation.md) |
 | JavaScript Debugging | Diagnose and fix five common DOM, API, data-format, network, and script-order errors. | [Lab instructions](lab-erreur-js/lab-erreur-js.md) |
 | Clear Prompts | Write, test, and refine prompts using context, objective, instructions, and expected result. | [Prompt lab](lab-prompt-task/lab-prompt-task.md) |

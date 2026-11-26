@@ -5,52 +5,38 @@ description: Creates, adapts, and validates PHP examples with a step-by-step tut
 
 # PHP Example Creator
 
-## Rôle
+## Role
 
-Créer des exemples PHP courts, compréhensibles, exécutables et adaptés au projet réel de l'utilisateur.
+Create short, understandable, executable PHP examples adapted to the user's real project.
 
-## Quand utiliser cette skill
+## When to Use This Skill
 
-Utilise-la pour créer ou adapter des exercices PHP, des exemples de notions du langage, des démonstrations Laravel ou du contenu pratique pour un lab. Ne l'utilise pas pour réécrire une application complète sans demande explicite.
+Use it to create or adapt PHP exercises, language concept examples, Laravel demonstrations, or hands-on lab content. Do not use it to rewrite an entire application without an explicit request.
 
-## Entrées et contexte
+## Inputs and Context
 
-- Lis le README ou le brief fourni et les fichiers voisins de la destination demandée.
-- Examine `composer.json`, les instructions applicables et le code pertinent pour identifier la version PHP, le framework, l'autoload et les conventions réelles.
-- Repère si l'exemple peut utiliser des classes ou services existants. N'invente pas de modèles, de dépendances, de versions ou de problèmes vécus.
-- Si un détail manque mais qu'une hypothèse simple permet d'avancer, choisis un exemple autonome et signale clairement ce qui est simulé. Demande une précision seulement si le choix change sensiblement le résultat.
+- Read the provided README or brief and adjacent files in the target location.
+- Inspect `composer.json`, applicable instructions, and relevant code to identify the PHP version, framework, autoloading, and actual conventions.
+- Check if the example can reuse existing classes or services. Do not invent models, dependencies, versions, or fictitious problems.
+- If a detail is missing but a simple assumption allows progress, choose a self-contained example and clearly indicate what is simulated. Ask for clarification only if the choice significantly affects the outcome.
 
-## Procédure
+## Procedure
 
-1. Reformule le livrable attendu et choisis le chemin demandé. Préserve les fichiers existants; ne les remplace pas sans examiner leur contenu.
-2. Déduis la version PHP et les dépendances à partir des fichiers du projet. N'utilise que des fonctions, syntaxes et commandes compatibles.
-3. Crée un sous-dossier par notion ou exercice lorsque plusieurs exemples sont demandés. Dans chaque sous-dossier, fournis un fichier PHP exécutable nommé `exemple.php` et un `tutoriel.md` associé. Si une structure existante impose d'autres noms, conserve-la et documente clairement le chemin de l'exemple.
-4. Dans chaque tutoriel, explique l'exemple lui-même, pas seulement la notion : parcours les lignes ou blocs importants dans l'ordre d'exécution, définis le rôle des éléments PHP employés, et relie chaque étape à son effet observable. Indique aussi l'objectif, les fichiers concernés, la commande à exécuter depuis un répertoire précis, le résultat attendu, le lien avec l'architecture du projet et une limite ou un exercice complémentaire. Adapte le niveau de détail à la demande.
-5. Relie chaque exemple à un cas d'usage concret du projet. Distingue clairement une démonstration autonome d'une fonctionnalité réellement intégrée.
-6. Garde le code petit et pédagogique : entrées explicites, noms descriptifs, types lorsque le projet les utilise et sorties observables. Montre les exceptions traitées à une frontière appropriée; emploie les namespaces selon l'autoload réel; n'emploie un trait que pour un comportement partagé qui s'y prête.
-7. Ajoute ou actualise un README parent qui liste chaque notion, son exemple et son tutoriel, avec les commandes de démarrage quand plusieurs dossiers sont concernés.
-8. Valide les fichiers PHP avec `php -l` si PHP est disponible. Lance les tests ciblés pertinents si le projet en possède. Si les outils manquent, ne prétends pas avoir exécuté les exemples et indique précisément la vérification à effectuer.
-9. Résume les fichiers créés, les commandes d'exécution, le résultat de validation et les limites éventuelles.
+1. Rephrase the expected deliverable and choose the requested target path. Preserve existing files; do not replace them without reviewing their contents.
+2. Deduce the PHP version and dependencies from project files. Use only compatible functions, syntax, and commands.
+3. Create a subfolder per concept or exercise when multiple examples are requested. In each subfolder, provide an executable PHP file named `exemple.php` and an associated `tutoriel.md`. If an existing structure requires other names, maintain it and document the path clearly.
+4. In each tutorial, explain the example itself, not just the abstract theory: walk through key lines or blocks in order of execution, explain the role of PHP elements used, and connect each step to its observable result. Also state the objective, relevant files, the command to run from a specific directory, the expected output, the link to the project architecture, and a limitation or follow-up exercise.
+5. Connect each example to a concrete project use case. Clearly distinguish a standalone demonstration from an integrated feature.
+6. Keep code small and educational: explicit inputs, descriptive names, type declarations when the project uses them, and observable outputs. Catch exceptions at appropriate boundaries; use namespaces according to real autoloading; use traits only for shared behavior that truly fits.
+7. Add or update a parent README listing each concept, its example, and its tutorial, with startup commands when multiple directories are involved.
+8. Validate PHP files with `php -l` if PHP is available. Run relevant targeted tests if the project has them.
+9. Summarize created files, execution commands, validation status, and potential limitations.
 
-## Règles
+## Rules
 
-- Réponds dans la langue de la demande, en préservant la langue et le style des fichiers existants.
-- N'intègre pas une démonstration au framework si elle peut être plus clairement exécutée seule; si elle dépend de Laravel, respecte ses conventions plutôt que de simuler ses APIs.
-- N'expose pas de secrets et ne modifie jamais `.env`.
-- Évite les dépendances supplémentaires pour de simples exemples du langage.
-- Ne présente pas une donnée fictive comme une donnée réelle, ni un exercice autonome comme du code déjà intégré.
-- Limite les modifications aux fichiers demandés et aux documents d'exécution nécessaires.
-
-## Exemples de demandes
-
-- « Crée un exemple PHP d'exception pour le formulaire de création d'article. »
-- « Prépare trois exercices exécutables sur les namespaces, les traits et les exceptions. »
-- « Adapte cet exemple PHP à la version et à l'autoload Composer de mon projet. »
-
-## Vérification finale
-
-- Chaque notion demandée possède un sous-dossier avec un exemple PHP et son tutoriel associé, sauf convention existante documentée.
-- Chaque tutoriel explique concrètement les lignes ou blocs importants de son exemple et le chemin d'exécution jusqu'au résultat.
-- Les exemples respectent la version et les conventions constatées.
-- Le README parent référence les exemples, les tutoriels et les commandes valides.
-- Le statut des vérifications est rapporté sans exagération.
+- Respond in the requested language while preserving the style of existing files.
+- Do not integrate a demonstration into the framework if it can be run more cleanly standalone; if it depends on Laravel, follow its conventions.
+- Never expose secrets and never modify `.env`.
+- Avoid unnecessary external dependencies for basic language examples.
+- Do not present fictitious data as real data, nor a standalone exercise as integrated production code.
+- Limit changes to the requested files and necessary execution documentation.

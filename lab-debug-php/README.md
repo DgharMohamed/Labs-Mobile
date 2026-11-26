@@ -1,43 +1,43 @@
-# lab-debug-php — Débogage en PHP
+# lab-debug-php — PHP Debugging
 
-Apprendre à trouver et corriger rapidement les erreurs en PHP avec des outils simples et Xdebug.
+Learn to quickly find and fix PHP bugs using simple built-in tools and Xdebug.
 
-## 1. Besoin du projet technique
+## 1. Technical Project Need
 
-- **Problème concret rencontré :** Chercher une erreur à la main prend trop de temps, surtout quand la page reste blanche ou que l'erreur est cachée.
-- **Pourquoi ce lab est nécessaire :** Savoir repérer immédiatement le fichier et la ligne exacte qui posent problème.
-- **Ce que cela apporte au projet technique :** Moins de temps perdu à chercher, compréhension claire des bugs et un code fiable avant d'aborder Laravel.
+- **Concrete problem encountered:** Searching for bugs manually takes too much time, especially when a script shows a blank screen or fails silently.
+- **Why this lab is needed:** Instantly pinpoint the exact file and line number causing the problem.
+- **Intended benefit:** Stop wasting time guessing, understand errors clearly, and ensure code is reliable before integrating it into Laravel.
 
-## 2. Notions et techniques à apprendre
+## 2. Concepts and Techniques to Learn
 
-- **Afficher les erreurs (`display_errors`) :** Forcer PHP à montrer le message d'erreur au lieu d'afficher une page blanche (`ini_set('display_errors', '1');`).
-- **Inspecter une variable (`var_dump`) :** Voir le vrai contenu et le type d'une variable (`var_dump($utilisateur);`).
-- **Suivre le chemin du bug (`Stack Trace`) :** Afficher la liste des fonctions appelées pour trouver la ligne exacte qui coince (`debug_print_backtrace();`).
-- **Déboguer pas à pas (`Xdebug`) :** Mettre le script en pause sur une ligne pour regarder les variables sans modifier le code (`xdebug.mode=debug`).
+- **Displaying errors (`display_errors`):** Force PHP to show the error message on screen instead of a blank page (`ini_set('display_errors', '1');`).
+- **Inspecting variables (`var_dump`):** View the real type and exact content of a variable (`var_dump($user);`).
+- **Tracing execution (`Stack Trace`):** View the list of function calls that led up to the failure line (`debug_print_backtrace();`).
+- **Step-by-step debugging (`Xdebug`):** Pause execution on a specific line to inspect memory without modifying source code (`xdebug.mode=debug`).
 
-## 3. Réalisation attendue
+## 3. Expected Implementation
 
-Prompt à soumettre à l'IA pour générer les exemples pratiques du lab :
+Prompt to submit to the AI to generate the practical lab examples:
 
 ```text
-Agis comme un formateur PHP.
-Dans le dossier "lab-debug-php/pratique/", crée des exemples très simples, courts et exécutables en PHP 8.3 CLI :
+Act as a PHP trainer.
+Inside the "lab-debug-php/pratique/" folder, create short, simple, and executable examples in PHP 8.3 CLI:
 
-1. Afficher les erreurs (dossier pratique/01-configuration-erreurs/) :
-   - Montrer la différence entre une page muette et un message d'erreur clair avec display_errors et error_reporting(E_ALL).
+1. Displaying errors (pratique/01-configuration-erreurs/):
+   - Show the difference between a silent failure and a clear error message using display_errors and error_reporting(E_ALL).
 
-2. Inspecter les variables (dossier pratique/02-inspection-variables/) :
-   - Comparer echo et var_dump() sur un booléen false, un tableau et une valeur null.
+2. Inspecting variables (pratique/02-inspection-variables/):
+   - Compare echo and var_dump() on a boolean false, an array, and a null value.
 
-3. Trouver la ligne exacte (dossier pratique/03-stack-trace/) :
-   - Deux petites fonctions qui s'appellent, avec debug_print_backtrace() pour remonter à la ligne de départ.
+3. Pinpointing the line (pratique/03-stack-trace/):
+   - Two small functions calling each other, using debug_print_backtrace() to trace back to the initial caller line.
 
-4. Déboguer avec Xdebug (dossier pratique/04-xdebug/) :
-   - Un script simple à exécuter avec php -dxdebug.mode=debug pour tester les points d'arrêt dans l'éditeur.
+4. Debugging with Xdebug (pratique/04-xdebug/):
+   - A simple script to run with php -dxdebug.mode=debug to test breakpoints inside the code editor.
 
-Contraintes :
-- Code minimaliste et facile à lire en un coup d'œil.
-- declare(strict_types=1); sur chaque fichier.
-- Fournir les commandes PowerShell directes pour tester chaque fichier.
-- Inclure un Hello World exécutable pour le démarrage rapide.
+Constraints:
+- Minimalist code that is easy to read at a glance.
+- declare(strict_types=1); on each file.
+- Direct PowerShell commands to test every script.
+- Include an executable Hello World script for quick startup.
 ```

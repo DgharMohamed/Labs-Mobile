@@ -6,19 +6,19 @@ size: 16:9
 ---
 
 <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-  <img src="../assets/OFPPT.jpg" alt="Logo OFPPT" width="64" height="64" style="width:64px; height:64px; object-fit:contain;">
-  <img src="../assets/Solicode.png" alt="Logo SoliCode" width="160" height="42" style="width:160px; height:42px; object-fit:contain; background:#fff; padding:4px; border-radius:4px;">
+  <img src="../assets/OFPPT.jpg" alt="OFPPT Logo" width="64" height="64" style="width:64px; height:64px; object-fit:contain;">
+  <img src="../assets/Solicode.png" alt="SoliCode Logo" width="160" height="42" style="width:160px; height:42px; object-fit:contain; background:#fff; padding:4px; border-radius:4px;">
 </div>
 
-# Lab : Déboguer JavaScript
+# Lab: JavaScript Debugging
 
-**Encadrant :** ES-SARRAJ FOUAD
+**Supervisor:** ES-SARRAJ FOUAD
 
-## Objectif
+## Objective
 
-Apprendre à comprendre une erreur, trouver sa cause et vérifier une correction.
+Learn how to understand an error, locate its root cause, and verify a fix.
 
-Dans ce lab, on débogue cinq problèmes courants dans une page de blog.
+In this lab, we debug five common problems in a blog web page.
 
 ---
 
@@ -30,73 +30,73 @@ Dans ce lab, on débogue cinq problèmes courants dans une page de blog.
 
 ---
 
-## Une méthode simple
+## A Simple Method
 
-Pour chaque problème :
+For each issue:
 
-1. Lire le message dans la **Console** et repérer le fichier et la ligne.
-2. Vérifier la valeur ou la requête concernée.
-3. Corriger la cause, puis refaire la même action.
+1. Read the error message in the **Console** and locate the file and line number.
+2. Inspect the variable or network request involved.
+3. Fix the cause, then repeat the same action to verify.
 
-Pour les erreurs réseau, utiliser l’onglet **Network** et vérifier le statut et la réponse.
+For network errors, use the **Network** tab to check HTTP status codes and responses.
 
 ---
 
 ## 1. `Cannot read properties of null`
 
-Le formulaire ne réagit pas : le script essaie d’ajouter un événement à un élément absent.
+The form does not respond: the script attempts to add an event listener to an element that does not exist in the DOM.
 
-**Exercice :** [Ouvrir l’exercice HTML/JS](./exercices/erreur-1-dom/index.html)
+**Exercise:** [Open HTML/JS Exercise](./exercices/erreur-1-dom/index.html)
 
 ---
 
 ## 2. `Unexpected token '<'`
 
-La lecture avec `response.json()` échoue : l’API renvoie du HTML au lieu du JSON attendu.
+Reading with `response.json()` fails: the API returns HTML (such as a 404 or error page) instead of the expected JSON.
 
-**Exercice :** [Ouvrir l’exercice HTML/JS](./exercices/erreur-2-reponse-api/index.html)
+**Exercise:** [Open HTML/JS Exercise](./exercices/erreur-2-reponse-api/index.html)
 
 ---
 
 ## 3. `posts.forEach is not a function`
 
-Les articles sont reçus, mais l’affichage plante : la valeur parcourue n’est pas un tableau.
+Articles are received, but rendering crashes: the value being looped over is an object or string, not an array.
 
-**Exercice :** [Ouvrir l’exercice HTML/JS](./exercices/erreur-3-format-donnees/index.html)
+**Exercise:** [Open HTML/JS Exercise](./exercices/erreur-3-format-donnees/index.html)
 
 ---
 
 ## 4. `Failed to fetch`
 
-La requête ne reçoit aucune réponse exploitable. Vérifiez le serveur, l’adresse et les éventuels messages CORS.
+The fetch request receives no usable response. Check the local server status, the URL path, and any CORS error messages.
 
-**Exercice :** [Ouvrir l’exercice HTML/JS](./exercices/erreur-4-reseau/index.html)
+**Exercise:** [Open HTML/JS Exercise](./exercices/erreur-4-reseau/index.html)
 
 ---
 
 ## 5. `ReferenceError: displayArticles is not defined`
 
-Le bouton de rechargement déclenche une erreur : la fonction n’est pas disponible au moment de l’appel.
+Clicking the reload button triggers an error: the function is not yet loaded when it is called due to script order.
 
-**Exercice :** [Ouvrir l’exercice HTML/JS](./exercices/erreur-5-ordre-scripts/index.html)
+**Exercise:** [Open HTML/JS Exercise](./exercices/erreur-5-ordre-scripts/index.html)
 
 ---
 
 ## Solutions Implemented
 
-- Observer le message d’erreur et repérer le fichier et la ligne.
-- Inspecter le DOM, les données reçues ou la requête dans les outils du navigateur.
-- Corriger la cause, puis rejouer le scénario pour vérifier le résultat.
+- Read the console message and identify the exact file and line number.
+- Inspect the DOM, network request, or payload using browser DevTools.
+- Apply the fix, then rerun the user action to verify the result.
 
 ---
 
-## À vous de jouer
+## Hands-On Practice
 
-Ouvrez les cinq pages HTML des exercices et modifiez directement leurs fichiers JavaScript ou HTML. Pour chaque erreur, reproduisez le problème, corrigez le code et vérifiez que le résultat fonctionne.
+Open the five exercise HTML pages and edit their JavaScript or HTML files directly. For each error, reproduce the bug, fix the code, and confirm everything works.
 
-**À retenir : observer → comprendre → corriger → tester**
+**Remember: Observe → Understand → Fix → Verify**
 
-Pour tester les exercices qui utilisent `fetch()`, démarrez un serveur local depuis le dossier `Erreur-js` :
+To test exercises using `fetch()`, start a local PHP web server from the `lab-erreur-js` directory:
 
 ```bash
 php -S localhost:8000

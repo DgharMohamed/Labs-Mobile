@@ -1,38 +1,33 @@
-# lab-poo — Approfondir la POO en php
+# lab-poo — Advanced OOP in PHP
 
-Approfondir la programmation orientée objet en PHP avec six notions et des exemples exécutables inspirés du modèle `Category` du projet Laravel.
+Deepen your object-oriented programming knowledge in PHP with six core concepts and runnable examples inspired by the Laravel project's `Category` model.
 
-## 1. Besoin du projet technique
+## 1. Technical Project Need
 
-- **Objectif établi :** apprendre des notions de POO en PHP qui ne sont pas encore étudiées dans les tutoriels.
-- **Problème concret rencontré dans le projet :** à compléter par l'étudiant. Le brief décrit les objectifs du lab, pas une difficulté vécue.
-- **Solution proposée par l'étudiant :** à compléter. Aucune solution au projet n'a été fournie.
-- **Apport visé :** comprendre comment structurer et faire évoluer des classes PHP. Les exemples autour des catégories sont des démonstrations autonomes, pas des changements intégrés au projet Laravel.
+- **Established objective:** Learn OOP concepts in PHP that were not covered in introductory tutorials.
+- **Concrete problem encountered in the project:** To be completed by the student. (The brief outlines learning objectives rather than an experienced bug).
+- **Proposed solution:** To be completed by the student.
+- **Intended benefit:** Understand how to structure, extend, and maintain clean PHP classes. Examples are standalone demonstrations, not live changes to the Laravel database.
 
-## 2. Notions et techniques à apprendre
+## 2. Concepts and Techniques to Learn
 
-- **Classe abstraite :** fournir une base commune et imposer une méthode aux classes filles (une catégorie et une offre définissent chacune leur résumé).
-- **Interface :** fixer les méthodes qu'une classe doit fournir (tout élément affichable expose `presenter()`).
-- **Héritage :** reprendre ou spécialiser le comportement d'une classe parent (une catégorie spécialisée reprend le nom commun).
-- **Polymorphisme :** appeler la même méthode sur des objets différents et obtenir leur présentation propre.
-- **Encapsulation :** garder les données internes privées et les modifier par des méthodes contrôlées.
-- **Membres statiques :** partager une propriété ou une méthode entre tous les objets d'une classe (compter les objets créés).
+- **Abstract Class:** Provide a common foundation and enforce a method on child classes (a category and an offer each define their own summary).
+- **Interface:** Define a contract of methods that implementing classes must satisfy (any displayable item exposes `presenter()`).
+- **Inheritance:** Reuse and specialize parent class behaviors (a specialized category reuses common naming).
+- **Polymorphism:** Call the same method across different objects and receive their respective specialized behavior.
+- **Encapsulation:** Keep internal class properties private and modify them only via controlled methods.
+- **Static Members:** Share a property or method across all instances of a class (counting created objects in memory).
 
-## 3. Réalisation attendue
+## 3. Expected Implementation
 
-Prompt à soumettre à l'IA pour générer ou adapter les exemples pratiques du lab :
+Prompt to submit to the AI to generate the practical lab examples:
 
 ```text
-Agis comme un formateur PHP. Prépare un lab en français sur la programmation orientée objet, compatible avec PHP 8.3 ou une version supérieure, en tenant compte du projet Laravel dont composer.json déclare PHP ^8.3 et Laravel ^13.17.
+Act as a PHP trainer. Prepare a hands-on lab in English on Object-Oriented Programming, compatible with PHP 8.3 CLI, reflecting the Laravel project (PHP ^8.3).
 
-Le seul modèle métier identifié dans le projet est App\Models\Category, avec les champs nom_categorie et description, une clé id_categorie et une relation vers des offres. Ne présente pas les exercices autonomes comme des fonctionnalités déjà intégrées. Si tu relies un exemple à une offre ou à une autre classe non confirmée dans le projet, indique clairement que c'est une simulation pédagogique.
+The primary model in the project is App\Models\Category with name and description fields. Standalone exercises are educational demonstrations.
 
-Crée un exemple PHP exécutable et un tutoriel pas à pas pour chacune des notions suivantes : classe abstraite, interface, héritage, polymorphisme, encapsulation, méthodes et propriétés statiques. Utilise un fil conducteur lié aux catégories du projet, sans inventer de problème vécu ni de solution choisie par l'étudiant.
+Create an executable PHP example and a step-by-step tutorial for each concept: abstract class, interface, inheritance, polymorphism, encapsulation, static methods and properties. Use a clean category-themed common thread.
 
-Pour chaque tutoriel, indique l'objectif, les fichiers concernés, la commande PowerShell à exécuter depuis le dossier pratique, le résultat observable, l'explication des blocs dans leur ordre d'exécution, le lien et les limites par rapport au projet Laravel, ainsi qu'un exercice complémentaire. Ajoute un Quick Start et un Hello World exécutable. N'ajoute aucune dépendance.
-
-Dans le README, conserve les trois sections :
-1. Besoin du projet technique : distinguer les informations fournies des champs à compléter.
-2. Notions et techniques à apprendre : définir simplement chaque notion avec un mini-exemple.
-3. Réalisation attendue : conserver ce prompt comme demande destinée à l'IA.
+For each tutorial, provide the objective, files involved, PowerShell command to run, expected observable output, step-by-step explanation, link to Laravel architecture, and a follow-up exercise. Include a Quick Start and an executable Hello World script.
 ```
